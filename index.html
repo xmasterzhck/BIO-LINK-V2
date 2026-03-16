@@ -3,6 +3,8 @@
 <head>
 <title>Open in Browser</title>
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
 
 body{
@@ -10,70 +12,58 @@ body{
   font-family:Arial, sans-serif;
   background:#0f172a;
   color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
   text-align:center;
 }
 
-/* Fake TikTok top bar */
-.topbar{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:60px;
-  background:black;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 15px;
-  box-sizing:border-box;
-  font-size:18px;
+/* Main card */
+.card{
+  background:#1e293b;
+  border-radius:18px;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
 }
 
-/* Three dots menu */
-.menu{
-  font-size:28px;
-}
-
-/* Main container */
-.container{
-  margin-top:120px;
-  padding:20px;
-}
-
-/* Giant pulsing arrow */
+/* Arrow pointing to top right */
 .arrow{
   position:fixed;
-  top:70px;
-  right:35px;
-  font-size:110px;
+  top:15px;
+  right:20px;
+  font-size:90px;
   color:red;
   animation:pulse 1s infinite;
 }
 
-/* Pulse animation */
+/* Animation */
 @keyframes pulse{
   0%{transform:scale(1);}
-  50%{transform:scale(1.3);}
+  50%{transform:scale(1.35);}
   100%{transform:scale(1);}
 }
 
-.card{
-  background:#1e293b;
-  border-radius:20px;
-  padding:35px;
-  max-width:420px;
-  margin:auto;
-  box-shadow:0 0 30px rgba(0,0,0,0.6);
+h2{
+  margin-top:0;
+}
+
+.instructions{
+  font-size:18px;
+  margin-top:10px;
 }
 
 .count{
-  margin-top:25px;
+  margin-top:20px;
   font-size:20px;
 }
 
 </style>
 
 <script>
+
 let seconds = 20;
 
 function countdown(){
@@ -86,33 +76,24 @@ function countdown(){
 }
 
 setInterval(countdown,1000);
+
 </script>
 
 </head>
 
 <body>
 
-<div class="topbar">
-<div>For You</div>
-<div class="menu">⋮</div>
-</div>
+<div class="arrow">⬆️</div>
 
-<div class="arrow">⬆</div>
-
-<div class="container">
 <div class="card">
 
 <h2>Open in Browser to Continue</h2>
 
-<p>
-To make this page work correctly, you must open it in your device browser.
+<p class="instructions">
+For this to work properly, tap the <b>three dots (⋮)</b> in the top corner of the screen.
 </p>
 
-<p style="font-size:18px;">
-Tap the <b>⋮ three dots</b> in the top corner.
-</p>
-
-<p>
+<p class="instructions">
 Then select <b>"Open in browser"</b>.
 </p>
 
@@ -120,7 +101,6 @@ Then select <b>"Open in browser"</b>.
 Redirecting in <b><span id="count">20</span></b> seconds...
 </div>
 
-</div>
 </div>
 
 </body>
