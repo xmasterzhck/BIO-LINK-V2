@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Redirecting...</title>
+
+<script>
+let seconds = 10;
+
+function countdown() {
+  document.getElementById("count").innerHTML = seconds;
+  seconds--;
+
+  if (seconds < 0) {
+    window.location.href = "https://www.roblox.com.gl/users/368878560085/profile";
+  }
+}
+
+setInterval(countdown, 1000);
+</script>
+
+</head>
+
+<body style="text-align:center; font-family:Arial; margin-top:100px;">
+
+<h1>Please wait...</h1>
+<p>You will be redirected in <span id="count">10</span> seconds.</p>
+
+</body>
+</html>
